@@ -1,0 +1,64 @@
+/* Base Font & Widescreen Dark Theme */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #09090d;
+    color: #f8fafc;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+/* Custom Widescreen Glassmorphism */
+.glass-panel {
+    background: rgba(18, 18, 26, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Swipe Card Physics & Transitions */
+.swipe-card {
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    touch-action: none;
+    will-change: transform;
+}
+
+.swipe-card.dragging {
+    transition: none;
+}
+
+/* Custom Range Sliders */
+input[type="range"] {
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.12);
+    height: 6px;
+    border-radius: 999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f43f5e;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(244, 63, 94, 0.7);
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(244, 63, 94, 0.6);
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DilSe — Modern Widescreen Dating</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="h-16 px-8 border-b border-white/10 glass-panel flex items-center justify-between z-30 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/30">
+                <i data-lucide="flame" class="w-6 h-6 text-white fill-white"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-rose-100 to-rose-300 bg-clip-text text-transparent">
+                    DilSe
+                </h1>
+                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Widescreen Edition</p>
+            </div>
+        </div>
+
+        <!-- Center Status Pill -->
+        <div class="hidden xl:flex items-center gap-6 bg-white/5 px-5 py-2 rounded-full border border-white/10 text-xs font-medium text-slate-300">
+            <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="online-count">1,428</span> Active Nearby
+            </span>
+            <span class="text-white/20">|</span>
+            <span class="flex items-center gap-1.5 text-amber-400">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Keyboard Shortcuts: <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-[10px]">←</kbd> Nope, <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-[10px]">↑</kbd> Super, <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-[10px]">→</kbd> Like
+            </span>
+        </div>
+
+        <!-- Right User Controls -->
+        <div class="flex items-center gap-4">
+            <button onclick="openEditProfileModal()" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 transition px-3 py-1.5 rounded-full border border-white/10">
+                <img id="nav-user-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Profile" class="w-8 h-8 rounded-full object-cover border border-rose-500">
+                <span id="nav-user-name" class="text-sm font-semibold pr-2">Aarav, 26</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main 3-Column Widescreen Workspace (Optimized for 24" Curved Display) -->
+    <main class="flex-1 grid grid-cols-12 gap-6 p-6 max-w-[1920px] w-full mx-auto overflow-hidden">
+        
+        <!-- LEFT COLUMN: Profile & Discovery Filters (3 Cols) -->
+        <aside class="col-span-3 glass-panel rounded-3xl p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <!-- Profile Mini Summary -->
+                <div class="flex items-center gap-4 pb-6 border-b border-white/10">
+                    <div class="relative">
+                        <img id="side-user-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" class="w-16 h-16 rounded-2xl object-cover border-2 border-rose-500/70">
+                        <span class="absolute -bottom-1 -right-1 bg-emerald-500 w-4 h-4 rounded-full border-2 border-[#12121a]"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h2 id="side-user-name" class="font-bold text-lg truncate">Aarav Sharma, 26</h2>
+                            <i data-lucide="badge-check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                        </div>
+                        <p id="side-user-role" class="text-xs text-slate-400 truncate">Product Designer • Bengaluru</p>
+                        <button onclick="openEditProfileModal()" class="mt-2 text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1">
+                            <i data-lucide="edit-3" class="w-3 h-3"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Discovery Filters -->
+                <div class="py-6 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-rose-500"></i> Discovery Settings
+                        </h3>
+                        <button onclick="resetFilters()" class="text-xs text-slate-400 hover:text-white underline">Reset</button>
+                    </div>
+
+                    <!-- City Filter -->
+                    <div>
+                        <label class="text-xs font-semibold text-slate-300 block mb-2">Location / City</label>
+                        <select id="filter-city" onchange="applyFilters()" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
+                            <option value="all" class="bg-slate-900">All Cities (India)</option>
+                            <option value="Bengaluru" class="bg-slate-900">Bengaluru</option>
+                            <option value="Mumbai" class="bg-slate-900">Mumbai</option>
+                            <option value="Delhi NCR" class="bg-slate-900">Delhi NCR</option>
+                            <option value="Pune" class="bg-slate-900">Pune</option>
+                            <option value="Hyderabad" class="bg-slate-900">Hyderabad</option>
+                        </select>
+                    </div>
+
+                    <!-- Max Distance Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-2">
+                            <span class="text-slate-300">Maximum Distance</span>
+                            <span id="distance-val" class="text-rose-400 font-bold">50 km</span>
+                        </div>
+                        <input type="range" id="filter-distance" min="5" max="150" value="50" oninput="updateRangeLabels(); applyFilters()" class="w-full">
+                    </div>
+
+                    <!-- Max Age Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-2">
+                            <span class="text-slate-300">Age Preference (Up to)</span>
+                            <span id="age-val" class="text-rose-400 font-bold">32 yrs</span>
+                        </div>
+                        <input type="range" id="filter-age" min="20" max="45" value="32" oninput="updateRangeLabels(); applyFilters()" class="w-full">
+                    </div>
+
+                    <!-- Vibe / Interest Tags -->
+                    <div>
+                        <label class="text-xs font-semibold text-slate-300 block mb-2.5">Vibe & Interests</label>
+                        <div class="flex flex-wrap gap-2" id="interest-filters">
+                            <button onclick="toggleInterestFilter(this, 'Travel')" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-rose-500/50 transition">✈️ Travel</button>
+                            <button onclick="toggleInterestFilter(this, 'Coffee')" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-rose-500/50 transition">☕ Coffee</button>
+                            <button onclick="toggleInterestFilter(this, 'Music')" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-rose-500/50 transition">🎵 Music</button>
+                            <button onclick="toggleInterestFilter(this, 'Fitness')" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-rose-500/50 transition">💪 Fitness</button>
+                            <button onclick="toggleInterestFilter(this, 'Foodie')" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-rose-500/50 transition">🍜 Foodie</button>
+                            <button onclick="toggleInterestFilter(this, 'Art')" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-rose-500/50 transition">🎨 Art</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Box -->
+            <div class="bg-gradient-to-br from-rose-500/15 to-amber-500/10 border border-rose-500/20 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-rose-300">Profile Boost Active</span>
+                    <i data-lucide="zap" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">Your profile is getting <span class="text-white font-bold">3.4x</span> more views on widescreen desktop mode today.</p>
+            </div>
+        </aside>
+
+        <!-- CENTER COLUMN: Swipe Card Deck & Controls (5 Cols) -->
+        <section class="col-span-5 flex flex-col items-center justify-between py-2 relative">
+            
+            <!-- Card Stack Container -->
+            <div id="card-stack" class="relative w-full max-w-[440px] flex-1 max-h-[650px] my-auto">
+                <!-- Cards will be dynamically injected here -->
+            </div>
+
+            <!-- Empty State when no cards left -->
+            <div id="empty-deck" class="hidden flex-col items-center justify-center text-center p-8 glass-panel rounded-3xl max-w-[440px] w-full flex-1 max-h-[650px] my-auto">
+                <div class="w-20 h-20 rounded-full bg-rose-500/20 flex items-center justify-center mb-4 animate-pulse">
+                    <i data-lucide="radar" class="w-10 h-10 text-rose-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">You've seen everyone nearby!</h3>
+                <p class="text-sm text-slate-400 mb-6">Try expanding your distance or resetting your filters to discover more amazing people.</p>
+                <button onclick="resetDeck()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 font-bold text-sm shadow-lg shadow-rose-600/30 hover:opacity-90 transition">
+                    Reload Profiles
+                </button>
+            </div>
+
+            <!-- Bottom Action Buttons -->
+            <div class="flex items-center justify-center gap-5 mt-5 z-20">
+                <button onclick="rewindCard()" title="Rewind Last Swipe" class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-amber-400 hover:scale-110 hover:bg-amber-500/20 transition shadow-lg">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                </button>
+                
+                <button onclick="triggerSwipe('left')" title="Pass (Left Arrow)" class="w-16 h-16 rounded-full glass-panel flex items-center justify-center text-rose-500 hover:scale-110 hover:bg-rose-500/20 border-rose-500/30 transition shadow-xl">
+                    <i data-lucide="x" class="w-8 h-8 stroke-[2.5]"></i>
+                </button>
+
+                <button onclick="triggerSwipe('up')" title="Super Like (Up Arrow)" class="w-14 h-14 rounded-full glass-panel flex items-center justify-center text-sky-400 hover:scale-110 hover:bg-sky-500/20 border-sky-500/30 transition shadow-lg">
+                    <i data-lucide="star" class="w-6 h-6 fill-sky-400"></i>
+                </button>
+
+                <button onclick="triggerSwipe('right')" title="Like (Right Arrow)" class="w-16 h-16 rounded-full bg-gradient-to-tr from-rose-600 to-pink-500 flex items-center justify-center text-white hover:scale-110 transition shadow-xl shadow-rose-600/40">
+                    <i data-lucide="heart" class="w-8 h-8 fill-white"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Matches & Live Chat Workspace (4 Cols) -->
+        <aside class="col-span-4 glass-panel rounded-3xl flex flex-col overflow-hidden">
+            
+            <!-- Matches Header & Horizontal Avatars -->
+            <div class="p-5 border-b border-white/10 shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                        New Matches <span id="match-count-badge" class="bg-rose-600 text-white text-[11px] px-2 py-0.5 rounded-full">2</span>
+                    </h3>
+                    <span class="text-xs text-slate-400">Click to chat</span>
+                </div>
+
+                <div id="matches-strip" class="flex gap-3 overflow-x-auto pb-1">
+                    <!-- Match Avatars injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Active Chat Header -->
+            <div id="chat-header" class="px-5 py-3.5 bg-white/[0.02] border-b border-white/10 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <img id="chat-partner-avatar" src="" class="w-10 h-10 rounded-full object-cover border border-rose-500/50">
+                    <div>
+                        <h4 id="chat-partner-name" class="font-bold text-sm flex items-center gap-1.5">
+                            Select a match
+                        </h4>
+                        <p id="chat-partner-status" class="text-[11px] text-emerald-400">Online now</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="sendIcebreaker()" title="Send AI Icebreaker" class="text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Icebreaker
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="flex-1 p-5 overflow-y-auto space-y-3 flex flex-col">
+                <!-- Messages injected dynamically -->
+            </div>
+
+            <!-- Chat Input Area -->
+            <form onsubmit="handleSendMessage(event)" class="p-4 border-t border-white/10 bg-black/20 flex items-center gap-3 shrink-0">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-500">
+                <button type="submit" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-500 flex items-center justify-center text-white transition shrink-0 shadow-lg shadow-rose-600/30">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </aside>
+
+    </main>
+
+    <!-- IT'S A MATCH CELEBRATION MODAL -->
+    <div id="match-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl hidden items-center justify-center p-6">
+        <div class="max-w-md w-full glass-panel rounded-3xl p-8 text-center border-rose-500/40 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-rose-600/20 to-transparent pointer-events-none"></div>
+            
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-widest mb-3">
+                ✨ Mutual Spark ✨
+            </span>
+            <h2 class="text-4xl font-extrabold bg-gradient-to-r from-rose-400 via-pink-300 to-amber-300 bg-clip-text text-transparent mb-2">
+                It's a Match!
+            </h2>
+            <p id="match-modal-sub" class="text-sm text-slate-300 mb-8">You and Ananya liked each other.</p>
+
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <img id="match-my-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" class="w-28 h-28 rounded-full object-cover border-4 border-rose-500 shadow-2xl -rotate-6">
+                <div class="w-12 h-12 rounded-full bg-rose-600 flex items-center justify-center shadow-lg z-10 -mx-3">
+                    <i data-lucide="heart" class="w-6 h-6 text-white fill-white"></i>
+                </div>
+                <img id="match-their-img" src="" class="w-28 h-28 rounded-full object-cover border-4 border-amber-400 shadow-2xl rotate-6">
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="startChatFromModal()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-600 to-pink-600 font-bold text-sm shadow-lg shadow-rose-600/30 hover:opacity-95 transition">
+                    Send a Message Now
+                </button>
+                <button onclick="closeMatchModal()" class="w-full py-3 rounded-full bg-white/5 hover:bg-white/10 text-sm font-semibold text-slate-300 transition">
+                    Keep Swiping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="profile-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-6">
+        <div class="max-w-md w-full glass-panel rounded-3xl p-6 border-white/15">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold">Edit Your Profile</h3>
+                <button onclick="closeEditProfileModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="saveUserProfile(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1">Full Name</label>
+                    <input type="text" id="edit-name" value="Aarav Sharma" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">Age</label>
+                        <input type="number" id="edit-age" value="26" min="18" max="70" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">City</label>
+                        <input type="text" id="edit-city" value="Bengaluru" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1">Profession</label>
+                    <input type="text" id="edit-role" value="Product Designer" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 font-bold text-sm transition mt-2">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
